@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_FUGR" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <AREAT>Funções para trat. de Guias de Recolhi.</AREAT>
+   <INCLUDES>
+    <SOBJ_NAME>LZGF08_V0F01</SOBJ_NAME>
+    <SOBJ_NAME>LZGF08_V0TOP</SOBJ_NAME>
+    <SOBJ_NAME>SAPLZGF08_V0</SOBJ_NAME>
+   </INCLUDES>
+   <FUNCTIONS>
+    <item>
+     <FUNCNAME>ZDAM_CALCULA_LANCTO_V0</FUNCNAME>
+     <SHORT_TEXT>Calcula os valores para lançamento</SHORT_TEXT>
+     <IMPORT>
+      <RSIMP>
+       <PARAMETER>I_DAMID</PARAMETER>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/TDAM-DAMID</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>IW_DAM</PARAMETER>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/TDAM</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>IT_DAM_ITEM</PARAMETER>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/TDAM_ITEM_TAB</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>I_LCTID</PARAMETER>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/LCTID</TYP>
+      </RSIMP>
+     </IMPORT>
+     <EXPORT>
+      <RSEXP>
+       <PARAMETER>EW_DAM</PARAMETER>
+       <TYP>/FHG/TDAM</TYP>
+      </RSEXP>
+      <RSEXP>
+       <PARAMETER>EW_DADOS</PARAMETER>
+       <TYP>/FHG/E_PGTO_DADOS_DINAMICOS</TYP>
+      </RSEXP>
+      <RSEXP>
+       <PARAMETER>EW_PARAMETRO</PARAMETER>
+       <TYP>/FHG/C021</TYP>
+      </RSEXP>
+     </EXPORT>
+     <EXCEPTION>
+      <RSEXC>
+       <EXCEPTION>DAM_INEXISTENTE</EXCEPTION>
+      </RSEXC>
+      <RSEXC>
+       <EXCEPTION>DAM_CANCELADA</EXCEPTION>
+      </RSEXC>
+      <RSEXC>
+       <EXCEPTION>LANCAMENTO_EXISTE</EXCEPTION>
+      </RSEXC>
+      <RSEXC>
+       <EXCEPTION>ERRO_PARAMETRIZACAO</EXCEPTION>
+      </RSEXC>
+      <RSEXC>
+       <EXCEPTION>IMPOSTO_NEGATIVO</EXCEPTION>
+      </RSEXC>
+     </EXCEPTION>
+     <DOCUMENTATION>
+      <RSFDO>
+       <PARAMETER>I_DAMID</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>DARF ID</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>IW_DAM</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>DAM - Dados mestre</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>IT_DAM_ITEM</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Itens de uma DAM</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_LCTID</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>ID de Lançamento automático de Partidas</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>EW_DAM</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>DAM - Dados mestre</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>EW_DADOS</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Dados dinâmicos para geração de Lancto Automático</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>EW_PARAMETRO</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>GPS - Configurações de Pagamento por empresa</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>DAM_INEXISTENTE</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>DAM inexistente</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>DAM_CANCELADA</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>DAM Cancelada</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>LANCAMENTO_EXISTE</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>Lançamento já existe</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>ERRO_PARAMETRIZACAO</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>Falha na parametrização de lcto. Automático</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>IMPOSTO_NEGATIVO</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>Valor do imposto menor que zero</STEXT>
+      </RSFDO>
+     </DOCUMENTATION>
+    </item>
+    <item>
+     <FUNCNAME>ZDAM_CANCELA_V0</FUNCNAME>
+     <SHORT_TEXT>Cancela DAM do sist. de adm.</SHORT_TEXT>
+     <IMPORT>
+      <RSIMP>
+       <PARAMETER>I_DAMID</PARAMETER>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/TDAM-DAMID</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>I_CANDAT</PARAMETER>
+       <DEFAULT>SY-DATUM</DEFAULT>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/TDAM-CANDAT</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>I_COMMIT</PARAMETER>
+       <DEFAULT>&apos;X&apos;</DEFAULT>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>FLAG</TYP>
+      </RSIMP>
+     </IMPORT>
+     <EXCEPTION>
+      <RSEXC>
+       <EXCEPTION>DAM_INEXISTENTE</EXCEPTION>
+      </RSEXC>
+      <RSEXC>
+       <EXCEPTION>ERRO_CANCELAMENTO</EXCEPTION>
+      </RSEXC>
+      <RSEXC>
+       <EXCEPTION>DAM_CANCELADA</EXCEPTION>
+      </RSEXC>
+     </EXCEPTION>
+     <DOCUMENTATION>
+      <RSFDO>
+       <PARAMETER>I_DAMID</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>DAM ID</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_CANDAT</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Data de estorno</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_COMMIT</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Executa COMMIT ao final</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>DAM_INEXISTENTE</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>Número de DAM inexistente</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>ERRO_CANCELAMENTO</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>Erro no cancelamento da DAM</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>DAM_CANCELADA</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>DAM anteriormente cancelada</STEXT>
+      </RSFDO>
+     </DOCUMENTATION>
+    </item>
+    <item>
+     <FUNCNAME>ZDAM_DET_VENCTO_V0</FUNCNAME>
+     <SHORT_TEXT>Determina configucações de Domicílio Fiscal</SHORT_TEXT>
+     <IMPORT>
+      <RSIMP>
+       <PARAMETER>I_TXJCD</PARAMETER>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/TXJCD</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>I_TPREC</PARAMETER>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/DAM_TPREC</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>I_BUKRS</PARAMETER>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/BUKRS</TYP>
+      </RSIMP>
+      <RSIMP>
+       <PARAMETER>I_BRANCH</PARAMETER>
+       <OPTIONAL>X</OPTIONAL>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/J_1BBRANC_</TYP>
+      </RSIMP>
+     </IMPORT>
+     <EXPORT>
+      <RSEXP>
+       <PARAMETER>EW_C059</PARAMETER>
+       <REFERENCE>X</REFERENCE>
+       <TYP>/FHG/C059</TYP>
+      </RSEXP>
+     </EXPORT>
+     <EXCEPTION>
+      <RSEXC>
+       <EXCEPTION>NAO_ENCONTRADO</EXCEPTION>
+      </RSEXC>
+     </EXCEPTION>
+     <DOCUMENTATION>
+      <RSFDO>
+       <PARAMETER>I_TXJCD</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Domicílio fiscal</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_TPREC</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Tipo de Recolhimento</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_BUKRS</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Empresa</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_BRANCH</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Local de negócios</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>EW_C059</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Configucações de Domicílio Fiscal</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>NAO_ENCONTRADO</PARAMETER>
+       <KIND>X</KIND>
+       <STEXT>Configuração não encontrada</STEXT>
+      </RSFDO>
+     </DOCUMENTATION>
+    </item>
+   </FUNCTIONS>
+  </asx:values>
+ </asx:abap>
+</abapGit>
